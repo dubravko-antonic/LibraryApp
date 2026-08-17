@@ -51,15 +51,6 @@ src/
 └── ui/                           # 5. Presentation Layer
     └── console_ui.h / .cpp       # Formatted table rendering & validated input helpers
 ```
-
-### Applied Design Patterns & Best Practices:
-1. **Single Responsibility Principle (SRP)**: Each component is dedicated to a single concern (Validation, Factory creation, Storage, Business logic, UI).
-2. **Dependency Inversion Principle (DIP)**: `LibraryManager` depends on the `IBookStorage` abstraction, allowing seamless swapping between CSV and JSON backends.
-3. **Factory Pattern**: `BookFactory` encapsulates construction and CSV deserialization; `StorageFactory` selects the persistence backend based on file extension.
-4. **Compile-Time Safety**: Uses `static_assert` to verify that the configured ISBN length fits within the chosen integer data type.
-5. **Modern C++20**: Utilizes `std::ranges`, `std::string_view`, `std::optional`, `std::unique_ptr`, and `<algorithm>`.
-6. **Doxygen Documentation**: All public interfaces and functions are documented in standard Doxygen format.
-
 ---
 
 ## Building and Running
@@ -121,12 +112,6 @@ cmake --build build
 
 ---
 
-## Evaluation Criteria Mapping
-
-| Evaluation Criterion | Implementation Details |
-| :--- | :--- |
-| **Code Quality** | Modern C++20, strict `const`-correctness, RAII, Doxygen documentation, strict compiler warnings (`/W4` on MSVC, `-Wall -Wextra -Wpedantic` on GCC/Clang). |
-| **Functionality** | Complete implementation of all requirements: add, search, borrow, return, display, delete. |
-| **Problem Solving** | Effective use of `std::vector`, `std::ranges::find_if`, `std::erase_if`, and `<algorithm>`. |
-| **Persistence** | Dual persistence support: CSV (`CsvBookStorage`) and JSON (`JsonBookStorage` via `nlohmann/json`), with automatic extension detection. |
 | **Documentation** | Comprehensive English Doxygen docstrings and complete architecture overview. |
+
+Readme is AI generated
