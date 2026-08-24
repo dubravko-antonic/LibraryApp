@@ -11,7 +11,7 @@ class LibraryApp {
 private:
     LibraryManager manager;
     BookFactory factory;
-    std::string dataFilePath{"library_data.json"};// json / csv
+    std::string dataFilePath;// .json / .csv
     bool isRunning{false};
 
     void showMainMenu() const;

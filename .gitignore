@@ -1,0 +1,24 @@
+# Build and compiler output directories
+build/
+output/
+bin/
+obj/
+
+# Visual Studio / VS Code internal files
+.vs/
+.vscode/ipch/
+*.vcxproj.user
+CMakeLists.txt.user
+
+# Compiled binaries and temporary files
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.log
+
+# Data files created during runtime (optional)
+# library_data.csv
+# library_data.json

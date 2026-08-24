@@ -1,0 +1,5 @@
+id,isbn,title,author,year,status
+1,10101,The C++ Programming Language,Bjarne Stroustrup,2013,0
+2,20202,Clean Code,Robert C. Martin,2008,0
+3,30303,Design Patterns,Gang of Four,1994,0
+4,40404,Dune,Frank Herbert,1965,0

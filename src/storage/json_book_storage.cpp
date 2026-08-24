@@ -27,7 +27,7 @@ bool JsonBookStorage::save(const std::vector<Book>& books, std::string_view dest
         jsonArray.push_back(j);
     }
 
-    // Lijepo formatiran JSON s uvučenim razmacima (indent = 4)
+    // JSON with indent = 4
     outFile << jsonArray.dump(4);
     return true;
 }
@@ -36,7 +36,7 @@ std::vector<Book> JsonBookStorage::load(std::string_view source) {
     std::vector<Book> loadedBooks;
     std::ifstream inFile{std::string(source)};
     if (!inFile.is_open()) {
-        return loadedBooks; // Datoteka još ne postoji
+        return loadedBooks; // Datafile notexist and still is not created
     }
 
     try {

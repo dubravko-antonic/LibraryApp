@@ -3,29 +3,33 @@
 #include "factory/book_validator.h"
 #include <iostream>
 #include <limits>
-
+#include <filesystem> 
 #include "storage/storage_factory.h"
 
 LibraryApp::LibraryApp(std::string_view storagePath) 
     : manager(StorageFactory::createFromFileName(storagePath)),
       dataFilePath(storagePath) 
 {
+    // auto bookFromFile = StorageFactory::createFromFileName(storagePath);
+    // manager = LibraryManager(bookFromFile);
 }
 
 void LibraryApp::start() {
     std::cout << "===================================================\n";
-    std::cout << "         BOOK LIBRARY MANAGEMENT SYSTEM            \n";
+    std::cout << "         BOOK LIBRARY MANAGEMENT SYSTEM       v1.1 \n";
     std::cout << "===================================================\n";
 
     // 1. Load existing data from file
-    if (manager.loadFromFile(dataFilePath)) {
-        if (manager.getBookCount() > 0) {
-            std::cout << " Loaded " << manager.getBookCount() << " book(s) from '" << dataFilePath << "'.\n";
-            factory.updateNextId(manager.getMaxId());
-        } else {
-            std::cout << " Starting with a clean library collection.\n";
-            generateSampleBooksOnEmptyLibrary();
-        }
+    if(std::filesystem::exists(dataFilePath)){
+        manager.loadFromFile(dataFilePath);        
+    }
+
+    if (manager.getBookCount() > 0) {
+        std::cout << " Loaded " << manager.getBookCount() << " book(s) from '" << dataFilePath << "'.\n";
+        factory.updateNextId(manager.getMaxId());
+    } else {
+        std::cout << " Starting with a clean library collection.\n";
+        generateSampleBooksOnEmptyLibrary();
     }
 
     isRunning = true;

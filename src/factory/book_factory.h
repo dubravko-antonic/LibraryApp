@@ -39,19 +39,6 @@ public:
                                                            std::string_view author, 
                                                            int year);
 
-    /**
-     * @brief Parses a single CSV line and constructs a Book object.
-     * @param csvLine A CSV formatted string: "id,isbn,title,author,year,status"
-     * @return An std::optional containing the parsed Book, or std::nullopt on failure.
-     */
-    [[nodiscard]] static std::optional<Book> createFromCsv(std::string_view csvLine);
-
-    /**
-     * @brief Serializes a Book object into a CSV formatted string line.
-     * @param book The Book instance to serialize.
-     * @return A comma-separated string representation.
-     */
-    [[nodiscard]] static std::string toCsv(const Book& book);
 
     /**
      * @brief Updates the next available ID if the loaded ID is higher.

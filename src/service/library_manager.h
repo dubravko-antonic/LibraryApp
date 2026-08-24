@@ -15,16 +15,17 @@
 class LibraryManager {
 private:
     std::vector<Book> books;
-    std::unique_ptr<IBookStorage> storage;
+    IBookStorage& storage;
 
     [[nodiscard]] static bool containsIgnoreCase(std::string_view source, std::string_view query) noexcept;
 
 public:
     /**
      * @brief Constructs LibraryManager with an optional custom storage provider.
-     * @param storageProvider Unique pointer to an IBookStorage instance (defaults to CsvBookStorage).
+     * @param storageProvider an IBookStorage compatible object.
      */
-    explicit LibraryManager(std::unique_ptr<IBookStorage> storageProvider = nullptr);
+
+    explicit LibraryManager(IBookStorage& storageProvider);
 
     /**
      * @brief Adds a new book to the library.

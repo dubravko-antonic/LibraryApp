@@ -45,12 +45,12 @@ public:
          BookStatus status = BookStatus::Available);
 
     // Getters
-    [[nodiscard]] int getId() const noexcept { return id; }
-    [[nodiscard]] IsbnType getIsbn() const noexcept { return isbn; }
-    [[nodiscard]] std::string_view getTitle() const noexcept { return title; }
-    [[nodiscard]] std::string_view getAuthor() const noexcept { return author; }
-    [[nodiscard]] int getYear() const noexcept { return year; }
-    [[nodiscard]] BookStatus getStatus() const noexcept { return status; }
+    int getId() const noexcept { return id; }
+    IsbnType getIsbn() const noexcept { return isbn; }
+    std::string_view getTitle() const noexcept { return title; }
+    std::string_view getAuthor() const noexcept { return author; }
+    int getYear() const noexcept { return year; }
+    BookStatus getStatus() const noexcept { return status; }
 
     // Setters
     void setId(int newId);

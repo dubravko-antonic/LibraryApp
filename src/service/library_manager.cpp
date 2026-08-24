@@ -3,10 +3,12 @@
 #include <algorithm>
 #include <cctype>
 #include <string>
+#include <filesystem>
 
-LibraryManager::LibraryManager(std::unique_ptr<IBookStorage> storageProvider)
-    : storage(storageProvider ? std::move(storageProvider) : std::make_unique<CsvBookStorage>()) 
+LibraryManager::LibraryManager(IBookStorage& storageProvider)
+: storage(storageProvider)
 {
+
 }
 
 bool LibraryManager::containsIgnoreCase(std::string_view source, std::string_view query) noexcept {
@@ -35,17 +37,32 @@ bool LibraryManager::addBook(const Book& book) {
 }
 
 bool LibraryManager::removeBook(int id) {
-    auto removedCount = std::erase_if(books, [id](const Book& b) {
+    // iterate until book id matches
+    auto it = std::ranges::find_if(books, [id](const Book& b){
         return b.getId() == id;
     });
-    return removedCount > 0;
+    
+    if(it != books.end())
+    {
+        books.erase(it);
+        return true;
+    }
+
+    return false;
 }
 
 Book* LibraryManager::findById(int id) noexcept {
-    auto it = std::ranges::find_if(books, [id](const Book& b) {
+    // iterate until book id matches
+    auto it = std::ranges::find_if(books, [id](const Book& b){
         return b.getId() == id;
     });
-    return (it != books.end()) ? &(*it) : nullptr;
+
+    if(it != books.end())
+    {
+        return &(*it);
+    }
+
+    return nullptr;
 }
 
 const Book* LibraryManager::findById(int id) const noexcept {
@@ -122,17 +139,14 @@ int LibraryManager::getMaxId() const noexcept {
 }
 
 bool LibraryManager::saveToFile(std::string_view destination) const {
-    if (!storage) {
-        return false;
-    }
-    
-    return storage->save(books, destination);
+    return storage.save(books, destination);
 }
 
 bool LibraryManager::loadFromFile(std::string_view source) {
-    if (!storage) {
+    if (!std::filesystem::exists(source)) {
+        // TODO: error log: "no file " + source + " available"
         return false;
     }
-    books = storage->load(source);
+    books = storage.load(source);
     return true;
 }

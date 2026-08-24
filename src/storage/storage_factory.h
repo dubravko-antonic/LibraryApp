@@ -16,11 +16,14 @@ public:
      * @param fileName The path or name of the storage file (e.g. "books.json" or "books.csv").
      * @return A unique_ptr to the instantiated IBookStorage.
      */
-    [[nodiscard]] static std::unique_ptr<IBookStorage> createFromFileName(std::string_view fileName) {
+    [[nodiscard]] static IBookStorage& createFromFileName(std::string_view fileName) {
         if (fileName.ends_with(".json") || fileName.ends_with(".JSON")) {
-            return std::make_unique<JsonBookStorage>();
+            static JsonBookStorage jsonStorage;
+            return jsonStorage;
         }
-        // Default to CSV for .csv and all other formats
-        return std::make_unique<CsvBookStorage>();
+
+        // If not json then allback to CSV for .csv and all other formats
+        static CsvBookStorage csvBookStorage;
+        return csvBookStorage;
     }
 };
